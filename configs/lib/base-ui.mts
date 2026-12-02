@@ -3,6 +3,7 @@
 // scripts/lib.ts copies configs/ into the Base UI checkout as `checkout/.bench/`, so every import
 // here (vitest, @ctrl/dom, vitest-pool-fastforks, Base UI's configs) resolves inside the checkout.
 
+import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { mergeConfig, type TestProjectInlineConfiguration, type ViteUserConfig } from 'vitest/config';
 import upstreamRoot from '../../vitest.config.mts';
@@ -19,18 +20,22 @@ export interface ModeConfig {
   test?: ProjectTest;
   /** The project's pool. Unset: Vitest's default, `forks`. */
   pool?: ProjectTest['pool'];
+  /** Vitest browser mode, in place of a Node DOM. */
+  browser?: ProjectTest['browser'];
 }
 
 /** The root config for `mode`: Base UI's root config with only `@base-ui/react` as its project. */
-export function baseUi(mode: string, { plugins = [], test = {}, pool }: ModeConfig = {}): ViteUserConfig {
+export function baseUi(mode: string, { plugins = [], test = {}, pool, browser }: ModeConfig = {}): ViteUserConfig {
   const project = mergeConfig(upstreamProject, {
     root: `${checkout}packages/react`,
     plugins,
     test: { name: '@base-ui/react', ...test },
   }) as TestProjectInlineConfiguration & { test: ProjectTest };
 
-  // Set after the merge: mergeConfig would copy the pool's object into a new one.
+  // Set after the merge: mergeConfig would copy the pool's and the browser provider's objects into
+  // new ones.
   if (pool) project.test.pool = pool;
+  if (browser) project.test.browser = browser;
 
   // `pnpm check` only (scripts/check.ts), never in timed runs: lib/probe.ts runs first in every
   // test file and fails it if the DOM or Testing Library is not the mode's.
@@ -40,6 +45,14 @@ export function baseUi(mode: string, { plugins = [], test = {}, pool }: ModeConf
       ...[project.test.setupFiles ?? []].flat(),
     ];
     project.test.env = { ...project.test.env, BENCH_MODE: mode, BENCH_PROBE: process.env.BENCH_PROBE };
+    // In browser mode the probe can't write files; it records its browser session through this.
+    if (project.test.browser?.enabled) {
+      const file = process.env.BENCH_PROBE;
+      project.test.browser.commands = {
+        ...project.test.browser.commands,
+        benchProbe: ({ sessionId }) => appendFileSync(file, `${JSON.stringify({ pid: sessionId })}\n`),
+      };
+    }
   }
 
   return {

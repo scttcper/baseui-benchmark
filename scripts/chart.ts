@@ -10,6 +10,7 @@ import { type Mode, root } from "./lib.ts";
 const LABELS: Record<Mode, string> = {
   jsdom: "Vitest + jsdom",
   "happy-dom": "Vitest + happy-dom",
+  chrome: "Vitest + Chrome",
   "jsdom-fastforks": "jsdom + fastforks",
   "ctrl-dom": "@ctrl/dom",
   "ctrl-dom-full": "@ctrl/dom full",

@@ -6,8 +6,8 @@
 //
 // Each mode's log, JSON report and run summary go to results/raw/<mode>/, and the comparison is
 // rendered from those. So `--modes x` runs only x and still compares it with every other mode's
-// saved whole-suite run (from the same setup). Once every mode has one, results/check.md and the
-// README are rewritten. A whole-suite run also leaves the mode's module cache warm, so `pnpm bench`
+// saved whole-suite run (from the same setup). Once every mode has one, results/check.md is
+// rewritten. A whole-suite run also leaves the mode's module cache warm, so `pnpm bench`
 // skips that mode's warmup. Runs with Vitest filters go to results/raw/partial/ and touch nothing
 // else.
 
@@ -186,6 +186,7 @@ md.push(
   "",
   "**processes**: the distinct worker pids the probe saw. `forks` starts one process per test file;",
   "fastforks reuses a few; `vmThreads` runs every file on worker threads inside Vitest's own process.",
+  "For browser mode, the browser sessions Vitest opened.",
   "",
   "**peak RSS**: the largest single process (macOS `/usr/bin/time -l`). With `vmThreads` that process",
   "holds all the workers, so it is the whole run's memory, not one worker's.",
@@ -238,20 +239,9 @@ md.push(
     : ["", "No differences: every mode ran the same tests, all passing, on the DOM and pool it names."]),
 );
 
-// results/check.md and the README track every mode on the whole suite.
+// results/check.md tracks every mode on the whole suite.
 const target = join(out.reports, "check.md");
 if (complete || !out.whole) writeFileSync(target, `${md.join("\n")}\n`);
-if (complete) {
-  const readme = join(root, "README.md");
-  writeFileSync(
-    readme,
-    readFileSync(readme, "utf8").replace(
-      /(<!-- check:start -->\n)[\s\S]*?(\n<!-- check:end -->)/,
-      `$1${md.slice(2).join("\n")}$2`,
-    ),
-  );
-  console.log("Updated README.md");
-}
 console.log(`\n${md.slice(md.findIndex((l) => l.startsWith("| mode"))).join("\n")}`);
 const missing = out.whole ? ALL_MODES.filter((m) => !results.some((r) => r.mode === m)) : [];
 console.log(

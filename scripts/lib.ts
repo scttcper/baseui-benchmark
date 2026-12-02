@@ -21,6 +21,7 @@ export const manifest: { repository: string; commit: string; pinnedAt: string; p
 export const MODES = {
   jsdom: { dom: "jsdom", testingLibrary: "stock", pool: "forks" },
   "happy-dom": { dom: "happy-dom", testingLibrary: "stock", pool: "forks" },
+  chrome: { dom: "Chrome", testingLibrary: "stock", pool: "browser mode" },
   "ctrl-dom": { dom: "@ctrl/dom", testingLibrary: "stock", pool: "forks" },
   "ctrl-dom-full": { dom: "@ctrl/dom", testingLibrary: "@ctrl/dom", pool: "forks" },
   "jsdom-fastforks": { dom: "jsdom", testingLibrary: "stock", pool: "fastforks" },

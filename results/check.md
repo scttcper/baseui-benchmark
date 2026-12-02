@@ -9,24 +9,29 @@
 
 | mode | DOM | Testing Library | pool | files | passed | failed | skipped | processes | wall time | peak RSS |
 | --- | --- | --- | --- | --: | --: | --: | --: | --: | --: | --: |
-| jsdom | jsdom | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 50.37 s | 356 MiB |
-| happy-dom | happy-dom | stock | forks | 365 | 9,802 | 107 | 1,721 | 365 | 36.40 s | 348 MiB |
-| ctrl-dom | @ctrl/dom | stock | forks | 365 | 9,928 | 1 | 1,701 | 365 | 27.74 s | 318 MiB |
-| ctrl-dom-full | @ctrl/dom | @ctrl/dom | forks | 365 | 9,927 | 2 | 1,701 | 365 | 20.24 s | 315 MiB |
-| jsdom-fastforks | jsdom | stock | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 31.24 s | 551 MiB |
-| ctrl-dom-fastforks | @ctrl/dom | stock | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 15.65 s | 471 MiB |
-| ctrl-dom-full-fastforks | @ctrl/dom | @ctrl/dom | fastforks | 365 | 9,928 | 1 | 1,701 | 13 | 14.68 s | 457 MiB |
-| jsdom-vmthreads | jsdom | stock | vmThreads | 365 | 9,929 | 0 | 1,701 | 1 | 24.15 s | 7781 MiB |
-| ctrl-dom-full-vmthreads | @ctrl/dom | @ctrl/dom | vmThreads | 365 | 9,928 | 1 | 1,701 | 1 | 12.55 s | 6279 MiB |
+| jsdom | jsdom | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 51.96 s | 481 MiB |
+| happy-dom | happy-dom | stock | forks | 365 | 9,801 | 108 | 1,721 | 365 | 40.18 s | 474 MiB |
+| chrome | Chrome | stock | browser mode | 365 | 11,248 | 1 | 411 | 13 | 41.78 s | 703 MiB |
+| ctrl-dom | @ctrl/dom | stock | forks | 365 | 9,928 | 1 | 1,701 | 365 | 27.73 s | 318 MiB |
+| ctrl-dom-full | @ctrl/dom | @ctrl/dom | forks | 365 | 9,927 | 2 | 1,701 | 365 | 20.23 s | 315 MiB |
+| jsdom-fastforks | jsdom | stock | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 31.23 s | 551 MiB |
+| ctrl-dom-fastforks | @ctrl/dom | stock | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 15.64 s | 471 MiB |
+| ctrl-dom-full-fastforks | @ctrl/dom | @ctrl/dom | fastforks | 365 | 9,928 | 1 | 1,701 | 13 | 14.67 s | 457 MiB |
+| jsdom-vmthreads | jsdom | stock | vmThreads | 365 | 9,929 | 0 | 1,701 | 1 | 24.14 s | 7781 MiB |
+| ctrl-dom-full-vmthreads | @ctrl/dom | @ctrl/dom | vmThreads | 365 | 9,928 | 1 | 1,701 | 1 | 12.53 s | 6279 MiB |
 
 **processes**: the distinct worker pids the probe saw. `forks` starts one process per test file;
 fastforks reuses a few; `vmThreads` runs every file on worker threads inside Vitest's own process.
+For browser mode, the browser sessions Vitest opened.
 
 **peak RSS**: the largest single process (macOS `/usr/bin/time -l`). With `vmThreads` that process
 holds all the workers, so it is the whole run's memory, not one worker's.
 
 ### Differences
 
+- **chrome**: fails (passes on jsdom): packages/react/src/context-menu/root/ContextMenuRoot.test.tsx › &lt;ContextMenu.Root /&gt; interactions closes nested submenus when releasing the context menu pointer over an item — Error: vitest-fail-on-console &gt; Expected test not to call [1mconsole.error()[22m.
+- **chrome**: 30 tests jsdom did not run, e.g. packages/react/src/number-field/scrub-area/NumberFieldScrubArea.test.tsx › &lt;NumberField.ScrubArea /&gt; should increment or decrement the value when scrubbing with the pointer
+- **chrome**: 2056 tests are skipped in only one of jsdom and chrome, e.g. packages/react/src/index.test.tsx › @base-ui/react should resolve internals and auxiliary exports
 - **ctrl-dom**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
 - **ctrl-dom-full**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using contained triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
 - **ctrl-dom-full**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
@@ -34,7 +39,7 @@ holds all the workers, so it is the whole run's memory, not one worker's.
 - **ctrl-dom-full-vmthreads**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
 
 <details>
-<summary><b>happy-dom</b>: 107 failing tests, 1 other difference</summary>
+<summary><b>happy-dom</b>: 108 failing tests, 1 other difference</summary>
 
 - fails (passes on jsdom): packages/react/src/checkbox-group/CheckboxGroup.test.tsx › &lt;CheckboxGroup /&gt; Form values omits selected checkboxes associated with another form — AssertionError: expected { fruits: [ 'apple', 'banana' ] } to deeply equal { fruits: [ 'apple' ] }
 - fails (passes on jsdom): packages/react/src/checkbox-group/CheckboxGroup.test.tsx › &lt;CheckboxGroup /&gt; Form values omits checkboxes disabled by a fieldset — AssertionError: expected [ 'apple', 'banana' ] to deeply equal [ 'apple' ]
@@ -108,13 +113,14 @@ holds all the workers, so it is the whole run's memory, not one worker's.
 - fails (passes on jsdom): packages/react/src/navigation-menu/root/NavigationMenuRoot.test.tsx › &lt;NavigationMenu.Root /&gt; interactions blocks pointer events on the list while traversing from a top-level trigger to the popup — AssertionError: expected '' to be 'none' // Object.is equality
 - fails (passes on jsdom): packages/react/src/navigation-menu/root/NavigationMenuRoot.test.tsx › &lt;NavigationMenu.Root /&gt; interactions reapplies top-level safePolygon pointer events after returning from the popup and switching triggers — AssertionError: expected '' to be 'none' // Object.is equality
 - fails (passes on jsdom): packages/react/src/navigation-menu/root/NavigationMenuRoot.test.tsx › &lt;NavigationMenu.Root /&gt; interactions keeps top-level safePolygon pointer events active when switching directly to a different trigger — AssertionError: expected '' to be 'none' // Object.is equality
+- fails (passes on jsdom): packages/react/src/otp-field/root/OTPFieldRoot.test.tsx › &lt;OTPField.Root /&gt; Field validates the latest value only after focus leaves the OTP field in onBlur mode — AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+- fails (passes on jsdom): packages/react/src/otp-field/root/OTPFieldRoot.test.tsx › &lt;OTPField.Root /&gt; Form prop: form does not submit an ancestor form when the explicit form id is not a form — AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
 - fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub does not scrub on wheel while pinch-zooming (ctrlKey) — AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
 - fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub uses largeStep when shift is held and the browser swaps the wheel axis — AssertionError: expected true to be false // Object.is equality
 - fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub uses largeStep when shift is held during wheel — AssertionError: expected 1 to be 10 // Object.is equality
 - fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; Form updates both input form owners when `form` changes or is removed — AssertionError: expected &lt;form data-testid="parent-form"&gt;…(2)&lt;/form&gt; to be &lt;form id="first-form" …(1)&gt;&lt;/form&gt; // Object.is equality
-- fails (passes on jsdom): packages/react/src/otp-field/root/OTPFieldRoot.test.tsx › &lt;OTPField.Root /&gt; Field validates the latest value only after focus leaves the OTP field in onBlur mode — AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
-- fails (passes on jsdom): packages/react/src/otp-field/root/OTPFieldRoot.test.tsx › &lt;OTPField.Root /&gt; Form prop: form does not submit an ancestor form when the explicit form id is not a form — AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
 - fails (passes on jsdom): packages/react/src/password-field/root/PasswordFieldRoot.test.tsx › &lt;PasswordField.Root /&gt; form integration restores the visibility when an onReset handler cancels it, which only affects the native reset — Error: expect(element).toHaveValue(hunter2)
+- fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using multiple detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
 - fails (passes on jsdom): packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.test.tsx › &lt;ScrollArea.Scrollbar /&gt; data-hovering attribute adds [data-hovering] when the synthetic pointer target differs from the native path — Error: expect(element).toHaveAttribute("data-hovering", "") // element.getAttribute("data-hovering") === ""
 - fails (passes on jsdom): packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.test.tsx › &lt;ScrollArea.Scrollbar /&gt; wheel does not intercept browser zoom gestures — AssertionError: expected false to be true // Object.is equality
 - fails (passes on jsdom): packages/react/src/select/filter-root/SelectFilterRoot.test.tsx › &lt;Select.FilterProvider&gt;&lt;Select.Root/&gt;&lt;/Select.FilterProvider&gt; filterable popup conformance names the input "search" and leaves it out of a surrounding form — AssertionError: expected &lt;form&gt;&lt;div …(2)&gt;&lt;/div&gt;
