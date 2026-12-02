@@ -18,23 +18,25 @@ The eleven [mode configs](configs) wrap Base UI's Vitest config. The chart leave
 ## Results
 
 <!-- results:start -->
-| Mode | DOM | Testing Library | Pool | Median wall time | Peak RSS | Failed runs |
-| --- | --- | --- | --- | --: | --: | --: |
-| jsdom | jsdom | stock | forks | 50.74 s | 376 MiB | 0 |
-| jsdom-latest | jsdom 31 | stock | forks | 45.24 s | 464 MiB | 0 |
-| happy-dom | happy-dom | stock | forks | 36.48 s | 333 MiB | 3 of 3 |
-| chrome | Chrome | stock | browser mode | 42.37 s | 794 MiB | 2 of 3 |
-| ctrl-dom | @ctrl/dom | stock | forks | 30.37 s | 317 MiB | 2 of 3 |
-| ctrl-dom-full | @ctrl/dom | @ctrl/dom | forks | 24.07 s | 313 MiB | 1 of 3 |
-| jsdom-fastforks | jsdom | stock | fastforks | 37.11 s | 537 MiB | 0 |
-| ctrl-dom-fastforks | @ctrl/dom | stock | fastforks | 16.63 s | 450 MiB | 2 of 3 |
-| ctrl-dom-full-fastforks | @ctrl/dom | @ctrl/dom | fastforks | 15.28 s | 469 MiB | 1 of 3 |
-| jsdom-vmthreads | jsdom | stock | vmThreads | 25.11 s | 7620 MiB | 0 |
-| ctrl-dom-full-vmthreads | @ctrl/dom | @ctrl/dom | vmThreads | 10.53 s | 5498 MiB | 2 of 3 |
+| DOM | Pool | Wall time | vs jsdom | Peak RSS | Failed runs |
+| --- | --- | --: | --: | --: | --: |
+| jsdom | forks | 50.7 s | – | 376 MiB | 0 |
+| jsdom 31 | forks | 45.2 s | 1.1× | 464 MiB | 0 |
+| Chrome | browser | 42.4 s | 1.2× | 794 MiB | 2/3 |
+| jsdom | fastforks | 37.1 s | 1.4× | 537 MiB | 0 |
+| happy-dom | forks | 36.5 s | 1.4× | 333 MiB | 3/3 |
+| @ctrl/dom | forks | 30.4 s | 1.7× | 317 MiB | 2/3 |
+| jsdom | vmThreads | 25.1 s | 2.0× | 7,620 MiB | 0 |
+| @ctrl/dom full | forks | 24.1 s | 2.1× | 313 MiB | 1/3 |
+| @ctrl/dom | fastforks | 16.6 s | 3.1× | 450 MiB | 2/3 |
+| @ctrl/dom full | fastforks | 15.3 s | 3.3× | 469 MiB | 1/3 |
+| @ctrl/dom full | vmThreads | 10.5 s | 4.8× | 5,498 MiB | 2/3 |
 
-Peak RSS is the median across runs. With `vmThreads`, it covers the whole run because Vitest
-holds every worker in one process. With `forks` or `fastforks`, it measures the largest single process.
-In browser mode, it is the largest Chrome or Node process, and Chrome spreads a run across many.
+Slowest to fastest. Wall time and peak RSS are medians of the timed runs. "full" is @ctrl/dom with its
+own Testing Library; every other row uses the stock one.
+
+Peak RSS is the largest single process. With `vmThreads` that covers the whole run, because Vitest
+holds every worker in one process. In browser mode Chrome spreads a run across many processes.
 
 `pnpm bench` on 2026-12-02. 3 timed runs per mode with a warm module cache.
 
@@ -61,9 +63,9 @@ See [the full benchmark report](results/bench.md) and [raw measurements](results
 reuse, and compares test lists, skips, and outcomes with jsdom. Every Node DOM ran the same tests
 as jsdom. Chrome runs 1,703 tests that jsdom skips or doesn't define, mostly menus, popovers,
 drawers and selects, and skips 383 that jsdom runs. happy-dom fails 107 tests on every run. It
-skips 20 more because Base UI detects it as WebKit. A Popover focus test fails intermittently in
-the @ctrl/dom modes and happy-dom, and a ContextMenu test failed once in Chrome under full-suite
-load. See [the full check report](results/check.md).
+skips 20 more because Base UI detects it as WebKit. One Popover focus test (tabbing backward
+from a trigger) fails on @ctrl/dom every time its file runs alone, and in some runs on happy-dom;
+jsdom and Chrome always pass it. A ContextMenu test failed once in Chrome under full-suite load. See [the full check report](results/check.md).
 
 The @ctrl/dom and happy-dom user agents contain `jsdom` so Base UI uses the same headless test
 setup and skips layout-dependent tests. fastforks uses `fallback: 'error'` so a missing
@@ -84,7 +86,9 @@ pnpm bench          # Time each mode with hyperfine
 pnpm bench --render # Rebuild the benchmark report, charts, and README table from results/bench.json
 ```
 
-Both `check` and `bench` accept `--modes jsdom,ctrl-dom-fastforks` to rerun selected modes.
+Both `check` and `bench` accept `--modes jsdom,ctrl-dom-fastforks` to rerun selected modes. Mode
+names are the file names in [configs/](configs), and [results/bench.md](results/bench.md) lists them
+with their results.
 Whole-suite runs merge with saved results from the same setup. Use `--workers 4` to override
 the default of one fewer worker than available cores. Bench defaults to `--runs 3` and one
 warmup when the module cache is cold. Use `--runs 5 --warmup 2` to override both.

@@ -175,8 +175,14 @@ const rows = results.map((r) => {
   const failed = r.measurements.filter((m) => m.exit_code !== 0).length;
   const failures = failed ? `${failed} of ${r.measurements.length}` : "0";
   const rss = `${Math.round(r.summary.memory_peak_resident.median / 2 ** 20)} MiB`;
+  // The README's table: one DOM column ("full" = @ctrl/dom with its Testing Library, as in the
+  // chart), plain numbers, sorted like the chart. results/bench.md keeps every column.
+  const domLabel = testingLibrary === "@ctrl/dom" ? `${dom} full` : dom;
+  const poolLabel = pool === "browser mode" ? "browser" : pool;
+  const mib = Math.round(r.summary.memory_peak_resident.median / 2 ** 20).toLocaleString("en");
   return {
-    short: `| ${mode} | ${median} | ${rss} | ${failures} |`,
+    seconds: wall.median,
+    short: `| ${domLabel} | ${poolLabel} | ${wall.median.toFixed(1)} s | ${r === baseline ? "–" : `${speedup.toFixed(1)}×`} | ${mib} MiB | ${failed ? `${failed}/${r.measurements.length}` : "0"} |`,
     full: `| ${mode} | ${median} | ${formatSeconds(wall.mean)} ± ${formatSeconds(wall.stddev ?? 0)} | ${vs} | ${formatSeconds(r.summary.time_cpu.median)} | ${rss} | ${failures} |`,
   };
 });
@@ -205,13 +211,15 @@ if (complete) {
   const readme = join(root, "README.md");
   const [baseUi, ...restOfSetup] = setup;
   const summary = [
-    "| Mode | DOM | Testing Library | Pool | Median wall time | Peak RSS | Failed runs |",
-    "| --- | --- | --- | --- | --: | --: | --: |",
-    ...rows.map((r) => r.short),
+    "| DOM | Pool | Wall time | vs jsdom | Peak RSS | Failed runs |",
+    "| --- | --- | --: | --: | --: | --: |",
+    ...rows.toSorted((a, b) => b.seconds - a.seconds).map((r) => r.short),
     "",
-    "Peak RSS is the median across runs. With `vmThreads`, it covers the whole run because Vitest",
-    "holds every worker in one process. With `forks` or `fastforks`, it measures the largest single process.",
-    "In browser mode, it is the largest Chrome or Node process, and Chrome spreads a run across many.",
+    "Slowest to fastest. Wall time and peak RSS are medians of the timed runs. \"full\" is @ctrl/dom with its",
+    "own Testing Library; every other row uses the stock one.",
+    "",
+    "Peak RSS is the largest single process. With `vmThreads` that covers the whole run, because Vitest",
+    "holds every worker in one process. In browser mode Chrome spreads a run across many processes.",
     "",
     `\`pnpm bench\` on ${dates}. ${runCount} timed runs per mode with a warm module cache.`,
     "",
