@@ -141,7 +141,8 @@ function benchmark(): Benchmark {
     if (hyperfine.status !== 0) throw new Error(`hyperfine exited ${hyperfine.status ?? hyperfine.signal}`);
 
     const [{ command, summary, measurements }]: Result[] = JSON.parse(readFileSync(json, "utf8")).results;
-    merged.set(mode, { name: mode, command, date: started, summary, measurements });
+    // Saved as `node …`, not this machine's Node path.
+    merged.set(mode, { name: mode, command: command.replace(process.execPath, "node"), date: started, summary, measurements });
     if (out.whole) markWarm(mode);
     writeFileSync(
       store,

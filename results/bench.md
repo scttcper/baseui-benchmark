@@ -1,6 +1,6 @@
 # Base UI test suite: wall time
 
-`pnpm bench`, 2026-12-02: 3 timed runs of `vitest run` per mode, each from a warm module cache, over 4 `pnpm bench` runs (bench.json has when each mode was timed).
+`pnpm bench`, 2026-12-02: 3 timed runs of `vitest run` per mode, each from a warm module cache, over 5 `pnpm bench` runs (bench.json has when each mode was timed).
 
 - Base UI: [mui/base-ui@1fa660f](https://github.com/mui/base-ui/tree/1fa660f54c03fe2e6cbd16e1dcc7946daabc19d4) (2026-12-02), the `@base-ui/react` project
 - vitest 5.1.2, jsdom 27.4.0, @ctrl/dom 0.4.8, vitest-pool-fastforks 0.1.5, React 19.3.1
@@ -10,6 +10,7 @@
 | mode | DOM | Testing Library | pool | wall time (median) | mean ± σ | vs jsdom | CPU time | peak RSS | failed runs |
 | --- | --- | --- | --- | --: | --: | --: | --: | --: | --: |
 | jsdom | jsdom | stock | forks | 50.74 s | 50.66 s ± 721 ms | – | 566.40 s | 376 MiB | 0 |
+| jsdom-latest | jsdom 31 | stock | forks | 45.24 s | 45.31 s ± 374 ms | **1.12× faster** | 487.33 s | 464 MiB | 0 |
 | happy-dom | happy-dom | stock | forks | 36.48 s | 37.03 s ± 1.08 s | **1.39× faster** | 354.40 s | 333 MiB | 3 of 3 |
 | chrome | Chrome | stock | browser mode | 42.37 s | 42.53 s ± 843 ms | **1.20× faster** | 205.17 s | 794 MiB | 2 of 3 |
 | ctrl-dom | @ctrl/dom | stock | forks | 30.37 s | 30.44 s ± 1.47 s | **1.67× faster** | 331.87 s | 317 MiB | 2 of 3 |

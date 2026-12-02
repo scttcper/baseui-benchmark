@@ -9,6 +9,7 @@ import { type Mode, root } from "./lib.ts";
 
 const LABELS: Record<Mode, string> = {
   jsdom: "Vitest + jsdom",
+  "jsdom-latest": "Vitest + jsdom 31",
   "happy-dom": "Vitest + happy-dom",
   chrome: "Vitest + Chrome",
   "jsdom-fastforks": "jsdom + fastforks",
@@ -19,6 +20,9 @@ const LABELS: Record<Mode, string> = {
   "jsdom-vmthreads": "jsdom + vmThreads",
   "ctrl-dom-full-vmthreads": "@ctrl/dom full + vmThreads",
 };
+
+// In the Results table but not the chart, which keeps to the main comparisons.
+const LEFT_OUT = new Set<Mode>(["jsdom-latest", "ctrl-dom-fastforks"]);
 
 // GitHub's own light and dark text colors, so the chart sits in a README like its prose.
 const THEMES = {
@@ -44,6 +48,7 @@ function mix(a: string, b: string, t: number): string {
 export function renderChart(bench: Bench, theme: keyof typeof THEMES): string {
   const colors = THEMES[theme];
   const rows = bench.results
+    .filter((r) => !LEFT_OUT.has(r.name))
     .map((r) => ({ mode: r.name, seconds: r.summary.time_wall_clock.median }))
     .sort((a, b) => b.seconds - a.seconds);
   // Speedups are against Base UI's own setup.

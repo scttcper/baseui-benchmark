@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T19:20:30.166Z",
+  "updated": "2026-12-02T19:28:01.467Z",
   "setup": [
     "- Base UI: [mui/base-ui@1fa660f](https://github.com/mui/base-ui/tree/1fa660f54c03fe2e6cbd16e1dcc7946daabc19d4) (2026-12-02), the `@base-ui/react` project",
     "- vitest 5.1.2, jsdom 27.4.0, @ctrl/dom 0.4.8, vitest-pool-fastforks 0.1.5, React 19.3.1",
@@ -9,7 +9,7 @@
   "results": [
     {
       "name": "jsdom",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/jsdom.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/jsdom",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/jsdom.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/jsdom",
       "date": "2026-12-02T18:47:26.103Z",
       "summary": {
         "cpu_cycles": {
@@ -165,8 +165,165 @@
       ]
     },
     {
+      "name": "jsdom-latest",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/jsdom-latest.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/jsdom-latest",
+      "date": "2026-12-02T19:25:45.489Z",
+      "summary": {
+        "cpu_cycles": {
+          "count": 3,
+          "mean": 25514262700.333332,
+          "stddev": 325201232.96721214,
+          "median": 25470864683,
+          "min": 25212939572,
+          "max": 25858983846
+        },
+        "instructions": {
+          "count": 3,
+          "mean": 24309979290.333332,
+          "stddev": 183232831.1787504,
+          "median": 24368530483,
+          "min": 24104626754,
+          "max": 24456780634
+        },
+        "memory_peak_resident": {
+          "unit": "byte",
+          "count": 3,
+          "mean": 485310464,
+          "stddev": 3505142.277520843,
+          "median": 486670336,
+          "min": 481329152,
+          "max": 487931904
+        },
+        "time_cpu": {
+          "unit": "second",
+          "count": 3,
+          "mean": 486.450832,
+          "stddev": 3.396504574561765,
+          "median": 487.32788200000005,
+          "min": 482.701819,
+          "max": 489.322795
+        },
+        "time_system": {
+          "unit": "second",
+          "count": 3,
+          "mean": 109.03469066666666,
+          "stddev": 0.9548737083831187,
+          "median": 108.502038,
+          "min": 108.464958,
+          "max": 110.137076
+        },
+        "time_user": {
+          "unit": "second",
+          "count": 3,
+          "mean": 377.4161413333333,
+          "stddev": 2.7592109528534503,
+          "median": 378.825844,
+          "min": 374.236861,
+          "max": 379.185719
+        },
+        "time_wall_clock": {
+          "unit": "second",
+          "count": 3,
+          "mean": 45.31368977766667,
+          "stddev": 0.3736171723258331,
+          "median": 45.243308833,
+          "min": 44.980268417,
+          "max": 45.717492083
+        }
+      },
+      "measurements": [
+        {
+          "time_wall_clock": {
+            "value": 45.243308833,
+            "unit": "second"
+          },
+          "time_cpu": {
+            "value": 482.701819,
+            "unit": "second"
+          },
+          "time_user": {
+            "value": 374.236861,
+            "unit": "second"
+          },
+          "time_system": {
+            "value": 108.464958,
+            "unit": "second"
+          },
+          "memory_peak_resident": {
+            "value": 487931904,
+            "unit": "byte"
+          },
+          "cpu_cycles": {
+            "value": 25212939572
+          },
+          "instructions": {
+            "value": 24368530483
+          },
+          "exit_code": 0
+        },
+        {
+          "time_wall_clock": {
+            "value": 45.717492083,
+            "unit": "second"
+          },
+          "time_cpu": {
+            "value": 489.322795,
+            "unit": "second"
+          },
+          "time_user": {
+            "value": 379.185719,
+            "unit": "second"
+          },
+          "time_system": {
+            "value": 110.137076,
+            "unit": "second"
+          },
+          "memory_peak_resident": {
+            "value": 486670336,
+            "unit": "byte"
+          },
+          "cpu_cycles": {
+            "value": 25470864683
+          },
+          "instructions": {
+            "value": 24104626754
+          },
+          "exit_code": 0
+        },
+        {
+          "time_wall_clock": {
+            "value": 44.980268417,
+            "unit": "second"
+          },
+          "time_cpu": {
+            "value": 487.32788200000005,
+            "unit": "second"
+          },
+          "time_user": {
+            "value": 378.825844,
+            "unit": "second"
+          },
+          "time_system": {
+            "value": 108.502038,
+            "unit": "second"
+          },
+          "memory_peak_resident": {
+            "value": 481329152,
+            "unit": "byte"
+          },
+          "cpu_cycles": {
+            "value": 25858983846
+          },
+          "instructions": {
+            "value": 24456780634
+          },
+          "exit_code": 0
+        }
+      ]
+    },
+    {
       "name": "happy-dom",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/happy-dom.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/happy-dom",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/happy-dom.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/happy-dom",
       "date": "2026-12-02T18:51:15.381Z",
       "summary": {
         "cpu_cycles": {
@@ -323,7 +480,7 @@
     },
     {
       "name": "chrome",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/chrome.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/chrome",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/chrome.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/chrome",
       "date": "2026-12-02T19:18:22.541Z",
       "summary": {
         "cpu_cycles": {
@@ -480,7 +637,7 @@
     },
     {
       "name": "ctrl-dom",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom",
       "date": "2026-12-02T18:51:15.381Z",
       "summary": {
         "cpu_cycles": {
@@ -637,7 +794,7 @@
     },
     {
       "name": "ctrl-dom-full",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-full.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-full",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-full.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-full",
       "summary": {
         "cpu_cycles": {
           "count": 3,
@@ -794,7 +951,7 @@
     },
     {
       "name": "jsdom-fastforks",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/jsdom-fastforks.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/jsdom-fastforks",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/jsdom-fastforks.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/jsdom-fastforks",
       "summary": {
         "cpu_cycles": {
           "count": 3,
@@ -951,7 +1108,7 @@
     },
     {
       "name": "ctrl-dom-fastforks",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-fastforks.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-fastforks",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-fastforks.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-fastforks",
       "summary": {
         "cpu_cycles": {
           "count": 3,
@@ -1108,7 +1265,7 @@
     },
     {
       "name": "ctrl-dom-full-fastforks",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-full-fastforks.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-full-fastforks",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-full-fastforks.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-full-fastforks",
       "date": "2026-12-02T18:51:15.381Z",
       "summary": {
         "cpu_cycles": {
@@ -1265,7 +1422,7 @@
     },
     {
       "name": "jsdom-vmthreads",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/jsdom-vmthreads.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/jsdom-vmthreads",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/jsdom-vmthreads.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/jsdom-vmthreads",
       "date": "2026-12-02T18:51:15.381Z",
       "summary": {
         "cpu_cycles": {
@@ -1422,7 +1579,7 @@
     },
     {
       "name": "ctrl-dom-full-vmthreads",
-      "command": "/Users/scooper/.proto/tools/node/26.14.0/bin/node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-full-vmthreads.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-full-vmthreads",
+      "command": "node node_modules/vitest/vitest.mjs run --config .bench/ctrl-dom-full-vmthreads.config.mts --maxWorkers 13 --fsModuleCachePath node_modules/.vitest-bench-cache/ctrl-dom-full-vmthreads",
       "summary": {
         "cpu_cycles": {
           "count": 3,

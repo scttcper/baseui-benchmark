@@ -7,13 +7,13 @@
 
 - [Base UI](https://github.com/mui/base-ui) supplies the unmodified `@base-ui/react` suite (365 files, 11,630 tests).
 - [Vitest](https://vitest.dev) runs the tests and includes the [`forks` and `vmThreads` pools](https://vitest.dev/config/pool), with `forks` as the default.
-- [jsdom](https://github.com/jsdom/jsdom) is the DOM Base UI uses for its tests.
+- [jsdom](https://github.com/jsdom/jsdom) is the DOM Base UI uses for its tests, pinned at 27.4.0. The `jsdom-latest` mode runs Vitest's same jsdom environment on jsdom 31.0.1.
 - [happy-dom](https://github.com/capricorn86/happy-dom) is an alternative DOM.
 - [Vitest browser mode](https://vitest.dev/guide/browser/) runs the tests in a real browser. The `chrome` mode drives the installed Google Chrome (158) through [Playwright](https://playwright.dev), the setup Base UI's own `pnpm test` uses with Playwright's Chromium.
 - [@ctrl/dom](https://github.com/scttcper/dom) is a test DOM that also replaces `@testing-library/react`, `@testing-library/dom`, `@testing-library/user-event`, and `@testing-library/jest-dom` with its own versions in the `full` modes.
 - [vitest-pool-fastforks](https://github.com/magurotuna/vitest-pool-fastforks) is a Vitest pool that reuses child processes and gives each test file a fresh Node environment.
 
-The ten [mode configs](configs) wrap Base UI's Vitest config.
+The eleven [mode configs](configs) wrap Base UI's Vitest config. The chart leaves out `jsdom-latest` and `ctrl-dom-fastforks`.
 
 ## Results
 
@@ -21,6 +21,7 @@ The ten [mode configs](configs) wrap Base UI's Vitest config.
 | Mode | DOM | Testing Library | Pool | Median wall time | Peak RSS | Failed runs |
 | --- | --- | --- | --- | --: | --: | --: |
 | jsdom | jsdom | stock | forks | 50.74 s | 376 MiB | 0 |
+| jsdom-latest | jsdom 31 | stock | forks | 45.24 s | 464 MiB | 0 |
 | happy-dom | happy-dom | stock | forks | 36.48 s | 333 MiB | 3 of 3 |
 | chrome | Chrome | stock | browser mode | 42.37 s | 794 MiB | 2 of 3 |
 | ctrl-dom | @ctrl/dom | stock | forks | 30.37 s | 317 MiB | 2 of 3 |
@@ -46,12 +47,13 @@ See [the full benchmark report](results/bench.md) and [raw measurements](results
 <!-- results:end -->
 
 - jsdom on `vmThreads` is the fastest stock Vitest setup here.
+- Upgrading jsdom from 27.4.0 to 31.0.1 alone is 1.12× faster, with identical results.
 - Real Chrome runs 1,320 more tests than jsdom and still finishes 1.2× faster than jsdom on `forks`.
 - The full @ctrl/dom modes run the suite about 2.1–2.4× faster than jsdom on the same pool.
 - `vmThreads` isolates files in VM contexts inside reused threads. Errors from Node built-ins
   can fail `instanceof` checks, and module caches grow until Vitest recycles the worker.
-- The results span four sittings. Background load slowed the first jsdom and happy-dom runs,
-  so those modes were timed again, and Chrome was added later.
+- The results span five sittings. Background load slowed the first jsdom and happy-dom runs,
+  so those modes were timed again, and Chrome and jsdom 31 were added later.
 
 ## Compatibility
 
@@ -69,7 +71,10 @@ requirement fails the run.
 
 ## Run it
 
-Requires Node `^26.11.0`, pnpm, Git, and hyperfine 2 (`brew install hyperfine`).
+Requires Node `^26.11.0`, pnpm, Git, [hyperfine](https://github.com/sharkdp/hyperfine) 2
+(`brew install hyperfine`) and, for the `chrome` mode, Google Chrome (or leave it out with
+`--modes`). `check` reads peak RSS from macOS's `/usr/bin/time -l` and shows "–" elsewhere.
+A full `check` takes about 6 minutes and a full `bench` about 20 on an M4 Max.
 
 ```sh
 pnpm install

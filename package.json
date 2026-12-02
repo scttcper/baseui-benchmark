@@ -1,7 +1,11 @@
 {
   "name": "baseui-benchmark",
   "private": true,
-  "description": "Benchmarks Base UI's Vitest suite on jsdom and @ctrl/dom, with Vitest's forks pool and vitest-pool-fastforks.",
+  "description": "Benchmarks Base UI's Vitest suite on jsdom, happy-dom, @ctrl/dom and real Chrome, across Vitest's forks and vmThreads pools and vitest-pool-fastforks.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scttcper/baseui-benchmark.git"
+  },
   "type": "module",
   "packageManager": "pnpm@12.25.1",
   "engines": {
@@ -17,6 +21,7 @@
   "devDependencies": {
     "@ctrl/dom": "0.4.8",
     "happy-dom": "21.0.4",
+    "jsdom-latest": "npm:jsdom@31.0.1",
     "vitest-pool-fastforks": "0.1.5"
   }
 }

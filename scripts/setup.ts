@@ -25,9 +25,10 @@ import { checkout, manifest, root } from "./lib.ts";
 const GRAFTED = ["@ctrl/dom", "vitest-pool-fastforks"];
 /**
  * Linked to this repository's install as they are: no peers, so the dependencies pnpm installed
- * next to them here are the right ones. Vitest's happy-dom environment imports `happy-dom` itself.
+ * next to them here are the right ones. Vitest's happy-dom environment imports `happy-dom` itself;
+ * `jsdom-latest` (npm:jsdom at its newest) is what the jsdom-latest mode's workers get for `jsdom`.
  */
-const LINKED = ["happy-dom"];
+const LINKED = ["happy-dom", "jsdom-latest"];
 
 function run(cmd: string, args: string[], cwd: string): void {
   console.log(`$ ${cmd} ${args.join(" ")}`);

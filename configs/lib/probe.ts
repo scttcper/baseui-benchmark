@@ -29,6 +29,10 @@ if (ctrl) {
   // happy-dom's windows carry its `happyDOM` API.
   if (typeof (window as { happyDOM?: unknown }).happyDOM !== 'object')
     throw new Error(`[probe] ${mode}: the DOM is not happy-dom (${navigator.userAgent})`);
+} else if (mode === 'jsdom-latest') {
+  // jsdom's default userAgent carries its version: Base UI pins 27.
+  const major = Number(/\bjsdom\/(\d+)/.exec(navigator.userAgent)?.[1]);
+  if (!(major > 27)) throw new Error(`[probe] ${mode}: not the newer jsdom (${navigator.userAgent})`);
 } else if (!/\bjsdom\/\d/.test(navigator.userAgent)) {
   throw new Error(`[probe] ${mode}: the DOM is not jsdom (${navigator.userAgent})`);
 }

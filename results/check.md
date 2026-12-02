@@ -10,6 +10,7 @@
 | mode | DOM | Testing Library | pool | files | passed | failed | skipped | processes | wall time | peak RSS |
 | --- | --- | --- | --- | --: | --: | --: | --: | --: | --: | --: |
 | jsdom | jsdom | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 51.96 s | 481 MiB |
+| jsdom-latest | jsdom 31 | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 45.65 s | 521 MiB |
 | happy-dom | happy-dom | stock | forks | 365 | 9,801 | 108 | 1,721 | 365 | 40.18 s | 474 MiB |
 | chrome | Chrome | stock | browser mode | 365 | 11,248 | 1 | 411 | 13 | 41.78 s | 703 MiB |
 | ctrl-dom | @ctrl/dom | stock | forks | 365 | 9,928 | 1 | 1,701 | 365 | 27.73 s | 318 MiB |
