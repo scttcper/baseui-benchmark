@@ -9,11 +9,14 @@ import { type Mode, root } from "./lib.ts";
 
 const LABELS: Record<Mode, string> = {
   jsdom: "Vitest + jsdom",
+  "happy-dom": "Vitest + happy-dom",
   "jsdom-fastforks": "jsdom + fastforks",
   "ctrl-dom": "@ctrl/dom",
   "ctrl-dom-full": "@ctrl/dom full",
   "ctrl-dom-fastforks": "@ctrl/dom + fastforks",
   "ctrl-dom-full-fastforks": "@ctrl/dom full + fastforks",
+  "jsdom-vmthreads": "jsdom + vmThreads",
+  "ctrl-dom-full-vmthreads": "@ctrl/dom full + vmThreads",
 };
 
 // GitHub's own light and dark text colors, so the chart sits in a README like its prose.

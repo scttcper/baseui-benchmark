@@ -21,7 +21,13 @@ import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { checkout, manifest, root } from "./lib.ts";
 
+/** Copied in, their peers (React, Vitest) linked to the checkout's own copies. */
 const GRAFTED = ["@ctrl/dom", "vitest-pool-fastforks"];
+/**
+ * Linked to this repository's install as they are: no peers, so the dependencies pnpm installed
+ * next to them here are the right ones. Vitest's happy-dom environment imports `happy-dom` itself.
+ */
+const LINKED = ["happy-dom"];
 
 function run(cmd: string, args: string[], cwd: string): void {
   console.log(`$ ${cmd} ${args.join(" ")}`);
@@ -134,8 +140,15 @@ for (const name of GRAFTED) {
   symlinkSync(relative(dirname(link), copy), link, "dir");
 }
 
+for (const name of LINKED) {
+  const link = join(checkout, "node_modules", name);
+  rmSync(link, { recursive: true, force: true });
+  symlinkSync(realpathSync(join(root, "node_modules", name)), link, "dir");
+}
+
 const version = (dir: string): string => JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
 console.log("\nAdded to checkout/node_modules:");
 for (const name of GRAFTED) console.log(`  ${name}@${version(join(store, name))}`);
 for (const [peer, target] of linked) console.log(`    ${peer}@${version(target)} -> ${relative(root, target)}`);
+for (const name of LINKED) console.log(`  ${name}@${version(join(checkout, "node_modules", name))} -> this repo's install`);
 console.log("\nNext: pnpm check (does every mode pass?), then pnpm bench.");

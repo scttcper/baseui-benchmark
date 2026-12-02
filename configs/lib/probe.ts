@@ -21,6 +21,10 @@ if (ctrl) {
   const ours = await import('@ctrl/dom/react/pure');
   if ((renderer.cleanup === ours.cleanup) !== full)
     throw new Error(`[probe] ${mode}: @mui/internal-test-utils renders with ${full ? 'stock' : "@ctrl/dom's"} Testing Library`);
+} else if (mode === 'happy-dom') {
+  // happy-dom's windows carry its `happyDOM` API.
+  if (typeof (window as { happyDOM?: unknown }).happyDOM !== 'object')
+    throw new Error(`[probe] ${mode}: the DOM is not happy-dom (${navigator.userAgent})`);
 } else if (!/\bjsdom\/\d/.test(navigator.userAgent)) {
   throw new Error(`[probe] ${mode}: the DOM is not jsdom (${navigator.userAgent})`);
 }

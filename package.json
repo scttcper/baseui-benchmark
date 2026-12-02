@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@ctrl/dom": "0.4.8",
+    "happy-dom": "21.0.4",
     "vitest-pool-fastforks": "0.1.5"
   }
 }

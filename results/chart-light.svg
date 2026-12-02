@@ -1,24 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img">
-  <title>Base UI's test suite: Vitest + jsdom 50.9 s to @ctrl/dom full + fastforks 14.4 s</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img">
+  <title>Base UI's test suite: Vitest + jsdom 50.7 s to @ctrl/dom full + vmThreads 10.5 s</title>
   <text x="226" y="30" font-size="18" font-weight="600" fill="#1f2328">Base UI's test suite, vitest run</text>
   <text x="226" y="52" font-size="13" fill="#59636e">wall time, lower is better</text>
   <text x="212" y="94" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Vitest + jsdom</text>
   <rect x="226" y="76" width="420.0" height="26" rx="4" fill="#afb8c1"/>
-  <text x="656.0" y="94" font-size="14" fill="#1f2328"><tspan font-weight="600">50.9 s</tspan></text>
+  <text x="656.0" y="94" font-size="14" fill="#1f2328"><tspan font-weight="600">50.7 s</tspan></text>
   <text x="212" y="134" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">jsdom + fastforks</text>
-  <rect x="226" y="116" width="295.3" height="26" rx="4" fill="#91ada5"/>
-  <text x="531.3" y="134" font-size="14" fill="#1f2328"><tspan font-weight="600">35.8 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.4×</tspan></text>
-  <text x="212" y="174" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom</text>
-  <rect x="226" y="156" width="234.6" height="26" rx="4" fill="#73a18a"/>
-  <text x="470.6" y="174" font-size="14" fill="#1f2328"><tspan font-weight="600">28.4 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.8×</tspan></text>
-  <text x="212" y="214" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom full</text>
-  <rect x="226" y="196" width="191.3" height="26" rx="4" fill="#56966e"/>
-  <text x="427.3" y="214" font-size="14" fill="#1f2328"><tspan font-weight="600">23.2 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.2×</tspan></text>
-  <text x="212" y="254" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom + fastforks</text>
-  <rect x="226" y="236" width="141.3" height="26" rx="4" fill="#388a53"/>
-  <text x="377.3" y="254" font-size="14" fill="#1f2328"><tspan font-weight="600">17.1 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">3.0×</tspan></text>
-  <text x="212" y="294" text-anchor="end" font-size="14" font-weight="700" fill="#1f2328">@ctrl/dom full + fastforks</text>
-  <rect x="226" y="276" width="119.1" height="26" rx="4" fill="#1a7f37"/>
-  <text x="355.1" y="294" font-size="14" fill="#1f2328"><tspan font-weight="700">14.4 s</tspan><tspan dx="8" fill="#1a7f37" font-weight="700">3.5×</tspan></text>
-  <text x="226" y="338" font-size="12" fill="#59636e">full: with @ctrl/dom's Testing Library · median of 3 runs · Apple M4 Max · 13 workers</text>
+  <rect x="226" y="116" width="307.2" height="26" rx="4" fill="#9cb1b0"/>
+  <text x="543.2" y="134" font-size="14" fill="#1f2328"><tspan font-weight="600">37.1 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.4×</tspan></text>
+  <text x="212" y="174" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Vitest + happy-dom</text>
+  <rect x="226" y="156" width="302.0" height="26" rx="4" fill="#8aaa9f"/>
+  <text x="538.0" y="174" font-size="14" fill="#1f2328"><tspan font-weight="600">36.5 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.4×</tspan></text>
+  <text x="212" y="214" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom</text>
+  <rect x="226" y="196" width="251.4" height="26" rx="4" fill="#77a38d"/>
+  <text x="487.4" y="214" font-size="14" fill="#1f2328"><tspan font-weight="600">30.4 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.7×</tspan></text>
+  <text x="212" y="254" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">jsdom + vmThreads</text>
+  <rect x="226" y="236" width="207.9" height="26" rx="4" fill="#659c7c"/>
+  <text x="443.9" y="254" font-size="14" fill="#1f2328"><tspan font-weight="600">25.1 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.0×</tspan></text>
+  <text x="212" y="294" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom full</text>
+  <rect x="226" y="276" width="199.2" height="26" rx="4" fill="#52946b"/>
+  <text x="435.2" y="294" font-size="14" fill="#1f2328"><tspan font-weight="600">24.1 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.1×</tspan></text>
+  <text x="212" y="334" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom + fastforks</text>
+  <rect x="226" y="316" width="137.7" height="26" rx="4" fill="#3f8d5a"/>
+  <text x="373.7" y="334" font-size="14" fill="#1f2328"><tspan font-weight="600">16.6 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">3.1×</tspan></text>
+  <text x="212" y="374" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom full + fastforks</text>
+  <rect x="226" y="356" width="126.4" height="26" rx="4" fill="#2d8648"/>
+  <text x="362.4" y="374" font-size="14" fill="#1f2328"><tspan font-weight="600">15.3 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">3.3×</tspan></text>
+  <text x="212" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#1f2328">@ctrl/dom full + vmThreads</text>
+  <rect x="226" y="396" width="87.2" height="26" rx="4" fill="#1a7f37"/>
+  <text x="323.2" y="414" font-size="14" fill="#1f2328"><tspan font-weight="700">10.5 s</tspan><tspan dx="8" fill="#1a7f37" font-weight="700">4.8×</tspan></text>
+  <text x="226" y="458" font-size="12" fill="#59636e">full: with @ctrl/dom's Testing Library · median of 3 runs · Apple M4 Max · 13 workers</text>
 </svg>

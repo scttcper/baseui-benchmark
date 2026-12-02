@@ -2,8 +2,14 @@
 //
 // Runs each mode once and checks it is a fair comparison: every mode runs the same tests with the
 // same results, each test file loads the DOM and Testing Library its mode names (configs/lib/
-// probe.ts), and the fastforks modes really reuse processes. Writes results/check.md; each mode's
-// log and JSON report go to results/raw/<mode>/.
+// probe.ts), and the fastforks modes really reuse processes.
+//
+// Each mode's log, JSON report and run summary go to results/raw/<mode>/, and the comparison is
+// rendered from those. So `--modes x` runs only x and still compares it with every other mode's
+// saved whole-suite run (from the same setup). Once every mode has one, results/check.md and the
+// README are rewritten. A whole-suite run also leaves the mode's module cache warm, so `pnpm bench`
+// skips that mode's warmup. Runs with Vitest filters go to results/raw/partial/ and touch nothing
+// else.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -16,8 +22,11 @@ import {
   type Mode,
   assertSetUp,
   checkout,
+  dateRange,
   describeSetup,
   formatSeconds,
+  markWarm,
+  outputs,
   parseModes,
   root,
   runEnv,
@@ -34,6 +43,7 @@ const { values, positionals: filters } = parseArgs({
 });
 const modes = parseModes(values.modes);
 const workers = Number(values.workers);
+const out = outputs(filters);
 
 assertSetUp();
 syncConfigs();
@@ -42,6 +52,7 @@ type Status = "passed" | "failed" | "skipped";
 
 interface ModeResult {
   mode: Mode;
+  date: string;
   code: number | null;
   wallSeconds: number;
   peakRssBytes: number | null;
@@ -72,14 +83,27 @@ function readReport(path: string): Pick<ModeResult, "files" | "failedFiles" | "t
   return { files: report.testResults.length, failedFiles, tests };
 }
 
-const results: ModeResult[] = [];
+// One mode's run, saved next to its report so later runs can compare against it without rerunning it.
+interface RunInfo {
+  date: string;
+  setup: string[];
+  code: number | null;
+  wallSeconds: number;
+  peakRssBytes: number | null;
+  probes: number;
+  processes: number;
+}
+
+const started = new Date().toISOString();
+const setup = describeSetup({ workers, filters });
+
 for (const mode of modes) {
-  const out = join(root, "results/raw", mode);
-  rmSync(out, { recursive: true, force: true });
-  mkdirSync(out, { recursive: true });
-  const report = join(out, "report.json");
-  const probe = join(out, "probe.jsonl");
-  const log = join(out, "vitest.log");
+  const dir = join(out.raw, mode);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const report = join(dir, "report.json");
+  const probe = join(dir, "probe.jsonl");
+  const log = join(dir, "vitest.log");
 
   const args = vitestArgs(mode, {
     workers,
@@ -101,33 +125,51 @@ for (const mode of modes) {
     ? readFileSync(probe, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line).pid as number)
     : [];
   if (!existsSync(report)) throw new Error(`${mode}: Vitest wrote no report (exit ${run.status}). See ${relative(root, log)}`);
-  const result: ModeResult = {
-    mode,
+  const info: RunInfo = {
+    date: started,
+    setup,
     code: run.status,
     wallSeconds,
     peakRssBytes: rss ? Number(rss[1]) : null,
-    ...readReport(report),
     probes: pids.length,
     processes: new Set(pids).size,
   };
-  results.push(result);
-  const count = (s: Status) => [...result.tests.values()].filter((t) => t.status === s).length;
+  writeFileSync(join(dir, "run.json"), `${JSON.stringify(info, null, 2)}\n`);
+  // A whole-suite run, failing tests or not, leaves the mode's module cache full for `pnpm bench`.
+  if (out.whole) markWarm(mode);
+
+  const tests = readReport(report).tests;
+  const count = (s: Status) => [...tests.values()].filter((t) => t.status === s).length;
   console.log(
-    `${count("passed")} passed, ${count("failed")} failed, ${count("skipped")} skipped, ${result.failedFiles.length} files failed to run, ${formatSeconds(wallSeconds)}`,
+    `${count("passed")} passed, ${count("failed")} failed, ${count("skipped")} skipped, ${formatSeconds(wallSeconds)}`,
   );
 }
 
-// ---------------------------------------------------------------------------------------------
-// Compare every mode with the first (jsdom, unless --modes leaves it out).
+/** A mode's saved run, if it has one from this setup. */
+function load(mode: Mode): ModeResult | undefined {
+  const dir = join(out.raw, mode);
+  if (!existsSync(join(dir, "run.json")) || !existsSync(join(dir, "report.json"))) return undefined;
+  const info: RunInfo = JSON.parse(readFileSync(join(dir, "run.json"), "utf8"));
+  if (JSON.stringify(info.setup) !== JSON.stringify(setup)) return undefined;
+  return { mode, ...info, ...readReport(join(dir, "report.json")) };
+}
 
-const baseline = results[0];
+// Whole-suite runs compare every mode that has a saved whole-suite run, so `--modes x` reruns only
+// x. Filtered runs compare only the modes they ran.
+const results = (out.whole ? ALL_MODES : modes).flatMap((mode) => load(mode) ?? []);
+const complete = out.whole && results.length === ALL_MODES.length;
+
+// ---------------------------------------------------------------------------------------------
+// Compare every mode with jsdom (or the first mode, if jsdom has no run).
+
+const baseline = results.find((r) => r.mode === "jsdom") ?? results[0];
 const problems: string[] = [];
 const md: string[] = [
   "# Base UI: does every mode run the same tests?",
   "",
-  `\`pnpm check${process.argv.slice(2).length ? ` ${process.argv.slice(2).join(" ")}` : ""}\`, ${new Date().toISOString().slice(0, 10)}`,
+  `\`pnpm check${out.whole ? "" : ` ${process.argv.slice(2).join(" ")}`}\`, ${dateRange(results.map((r) => r.date))}`,
   "",
-  ...describeSetup({ workers, filters }),
+  ...setup,
   "",
   "| mode | DOM | Testing Library | pool | files | passed | failed | skipped | processes | wall time | peak RSS |",
   "| --- | --- | --- | --- | --: | --: | --: | --: | --: | --: | --: |",
@@ -143,15 +185,20 @@ for (const r of results) {
 md.push(
   "",
   "**processes**: the distinct worker pids the probe saw. `forks` starts one process per test file;",
-  "fastforks reuses a few.",
+  "fastforks reuses a few; `vmThreads` runs every file on worker threads inside Vitest's own process.",
   "",
-  "**peak RSS**: the largest single process (macOS `/usr/bin/time -l`).",
+  "**peak RSS**: the largest single process (macOS `/usr/bin/time -l`). With `vmThreads` that process",
+  "holds all the workers, so it is the whole run's memory, not one worker's.",
 );
 
 // Test names such as `<Popover.Root />` would otherwise render as HTML tags.
 const escape = (text: string) => text.replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-const details: string[] = [];
+// A mode with a few differences gets them in one shared list; one with many (happy-dom fails over a
+// hundred tests) gets them folded into its own <details>, so they don't bury the rest.
+const FOLD_OVER = 5;
+const listed: string[] = [];
+const folded: string[] = [];
 for (const r of results) {
   const notes: string[] = [];
   if (r.probes !== r.files) notes.push(`the probe ran in ${r.probes} of ${r.files} files`);
@@ -176,21 +223,25 @@ for (const r of results) {
     if (extra.length) notes.push(`${extra.length} tests ${baseline.mode} did not run, e.g. ${extra[0]}`);
     if (skipDiff.length) notes.push(`${skipDiff.length} tests are skipped in only one of ${baseline.mode} and ${r.mode}, e.g. ${skipDiff[0][0]}`);
   }
-  if (notes.length) {
-    details.push(...notes.map((n) => `- **${r.mode}**: ${escape(n)}`));
-    problems.push(`${r.mode}: ${notes.length} note(s)`);
+  if (notes.length > FOLD_OVER) {
+    const other = notes.length - failing.length;
+    const summary = `<b>${r.mode}</b>: ${failing.length} failing tests${other ? `, ${other} other difference${other === 1 ? "" : "s"}` : ""}`;
+    folded.push("", "<details>", `<summary>${summary}</summary>`, "", ...notes.map((n) => `- ${escape(n)}`), "", "</details>");
+  } else {
+    listed.push(...notes.map((n) => `- **${r.mode}**: ${escape(n)}`));
   }
+  if (notes.length) problems.push(`${r.mode}: ${notes.length} note(s)`);
 }
 md.push(
-  ...(details.length
-    ? ["", "### Differences", "", ...details]
+  ...(listed.length || folded.length
+    ? ["", "### Differences", ...(listed.length ? ["", ...listed] : []), ...folded]
     : ["", "No differences: every mode ran the same tests, all passing, on the DOM and pool it names."]),
 );
 
-writeFileSync(join(root, "results/check.md"), `${md.join("\n")}\n`);
-
-// The README tracks whole-suite runs of every mode; a filtered or partial run only writes results/.
-if (filters.length === 0 && modes.length === ALL_MODES.length) {
+// results/check.md and the README track every mode on the whole suite.
+const target = join(out.reports, "check.md");
+if (complete || !out.whole) writeFileSync(target, `${md.join("\n")}\n`);
+if (complete) {
   const readme = join(root, "README.md");
   writeFileSync(
     readme,
@@ -202,5 +253,11 @@ if (filters.length === 0 && modes.length === ALL_MODES.length) {
   console.log("Updated README.md");
 }
 console.log(`\n${md.slice(md.findIndex((l) => l.startsWith("| mode"))).join("\n")}`);
-console.log(`\nWrote results/check.md${problems.length ? ` (${problems.join(", ")})` : ""}`);
+const missing = out.whole ? ALL_MODES.filter((m) => !results.some((r) => r.mode === m)) : [];
+console.log(
+  missing.length
+    ? `\nNo whole-suite check yet for ${missing.join(", ")}, so results/check.md is unchanged.`
+    : `\nWrote ${relative(root, target)}`,
+);
+if (problems.length) console.log(`Differences: ${problems.join(", ")}`);
 if (problems.length) process.exitCode = 1;
