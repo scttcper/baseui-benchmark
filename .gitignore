@@ -1,0 +1,5 @@
+node_modules/
+# Base UI clone (scripts/setup.ts)
+checkout/
+# Per-run vitest output (scripts/check.ts)
+results/raw/

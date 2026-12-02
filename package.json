@@ -1,0 +1,21 @@
+{
+  "name": "baseui-benchmark",
+  "private": true,
+  "description": "Benchmarks Base UI's Vitest suite on jsdom and @ctrl/dom, with Vitest's forks pool and vitest-pool-fastforks.",
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": "^26.11.0"
+  },
+  "scripts": {
+    "setup-base-ui": "node scripts/setup.ts",
+    "check": "node scripts/check.ts",
+    "bench": "node scripts/bench.ts",
+    "vitest": "node scripts/run.ts",
+    "chart": "node scripts/chart.ts"
+  },
+  "devDependencies": {
+    "@ctrl/dom": "0.4.8",
+    "vitest-pool-fastforks": "0.1.5"
+  }
+}
