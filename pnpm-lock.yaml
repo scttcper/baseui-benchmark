@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@ctrl/dom':
-        specifier: 0.4.8
-        version: 0.4.8(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)))
+        specifier: 0.5.2
+        version: 0.5.2(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)))
       happy-dom:
         specifier: 21.0.4
         version: 21.0.4
@@ -200,9 +200,6 @@ importers:
 
 packages:
 
-  '@adobe/css-tools@4.5.0':
-    resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
-
   '@babel/code-frame@8.0.6':
     resolution: {integrity: sha512-uMHhvmDmwFiLuiozaoRYTZHqMFuu3fem/X9JY78lohAuLoh8LSGGC8JqUzo2cVuBsBxkjMZNk56CE7ock8Xxkw==}
     engines: {node: ^22.18.0 || >=24.11.0}
@@ -211,11 +208,11 @@ packages:
     resolution: {integrity: sha512-HYx0YmuchRxRSpnjvcNffnPS8DCauKNmnumIuHG3jnQAVewRA7kfJGwF13ayEpSZs7s4R/oBH4eppuXcAQd5JQ==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@ctrl/dom@0.4.8':
-    resolution: {integrity: sha512-NeQQaRFRkuzkKmNFzzG/82MipQaRLeUHT21AwU4EMQHQl9IMnMkiKsLx63fBSJDLV7ju8v+u3NOx27jNyZgwLw==}
+  '@ctrl/dom@0.5.2':
+    resolution: {integrity: sha512-7xfnFAFnOEtTAC2oZLrXywcLb7nW1vlxcaiGHBy63SKvNtihZgD+aducVmuJCKkwtzARkmrXIedIWJ0oZIoHKg==}
     engines: {node: '>=26'}
-    hasBin: true
     peerDependencies:
+      '@jest/expect': '>=30.0.0'
       '@jest/globals': '>=30.0.0'
       '@types/react': ^19.0.0
       '@types/react-dom': ^19.0.0
@@ -225,6 +222,8 @@ packages:
       react-dom: ^19.0.0
       vitest: '>=5.0.0'
     peerDependenciesMeta:
+      '@jest/expect':
+        optional: true
       '@jest/globals':
         optional: true
       '@types/react':
@@ -799,8 +798,6 @@ packages:
 
 snapshots:
 
-  '@adobe/css-tools@4.5.0': {}
-
   '@babel/code-frame@8.0.6':
     dependencies:
       '@babel/helper-validator-identifier': 8.0.6
@@ -808,9 +805,8 @@ snapshots:
 
   '@babel/helper-validator-identifier@8.0.6': {}
 
-  '@ctrl/dom@0.4.8(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)))':
+  '@ctrl/dom@0.5.2(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)))':
     dependencies:
-      '@adobe/css-tools': 4.5.0
       '@babel/code-frame': 8.0.6
       dom-accessibility-api: 0.7.1
     optionalDependencies:

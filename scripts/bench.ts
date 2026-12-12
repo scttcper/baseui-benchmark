@@ -1,20 +1,8 @@
 // pnpm bench [--modes a,b] [--runs N] [--warmup N] [--workers N] [-- <vitest args>]
 // pnpm bench --render: regenerate the reports and charts from results/bench.json.
 //
-// Times `vitest run` of Base UI's `@base-ui/react` project in each mode with hyperfine, one mode at
-// a time. Every timed run starts from a warm on-disk module cache, the way a second `vitest run` on
-// a developer's machine does. A mode whose cache a whole-suite `pnpm check` or `pnpm bench` already
-// filled (same configs, Vitest and Base UI) skips the warmup; any other gets one warmup run.
-// `--warmup N` overrides that. hyperfine invokes Vitest directly (no shell, no wrapper script).
-//
-// Whole-suite runs merge into results/bench.json one mode at a time, as each finishes. So timing a
-// mode again, or a new one, runs only that mode, and a stopped run keeps the modes it finished.
-// Once every mode has a result, results/bench.md, the chart and the README are rewritten from all
-// of them. A result from a different setup (Base UI commit, versions, machine, workers) is dropped.
-// Runs with Vitest filters go to results/raw/partial/ and touch nothing else.
-//
-// hyperfine keeps going when a run fails (a flaky test): failed runs are counted in the table, and
-// `pnpm check` is the place to see which tests fail.
+// Save each completed mode so interrupted runs can resume on the same setup.
+// Filtered runs stay in results/raw/partial/. Include nonzero exits in the medians.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -23,6 +11,7 @@ import { parseArgs } from "node:util";
 import {
   ALL_MODES,
   DEFAULT_WORKERS,
+  modeLabel,
   MODES,
   type Mode,
   assertSetUp,
@@ -174,15 +163,12 @@ const rows = results.map((r) => {
     r === baseline ? "–" : speedup >= 1 ? `**${speedup.toFixed(2)}× faster**` : `${(1 / speedup).toFixed(2)}× slower`;
   const failed = r.measurements.filter((m) => m.exit_code !== 0).length;
   const failures = failed ? `${failed} of ${r.measurements.length}` : "0";
-  const rss = `${Math.round(r.summary.memory_peak_resident.median / 2 ** 20)} MiB`;
-  // The README's table: one DOM column ("full" = @ctrl/dom with its Testing Library, as in the
-  // chart), plain numbers, sorted like the chart. results/bench.md keeps every column.
-  const domLabel = testingLibrary === "@ctrl/dom" ? `${dom} full` : dom;
+  const rss = Math.round(r.summary.memory_peak_resident.median / 2 ** 20).toLocaleString("en") + " MiB";
   const poolLabel = pool === "browser mode" ? "browser" : pool;
-  const mib = Math.round(r.summary.memory_peak_resident.median / 2 ** 20).toLocaleString("en");
+  const ratio = r === baseline ? "–" : `${speedup.toFixed(2)}×`;
   return {
     seconds: wall.median,
-    short: `| ${domLabel} | ${poolLabel} | ${wall.median.toFixed(1)} s | ${r === baseline ? "–" : `${speedup.toFixed(1)}×`} | ${mib} MiB | ${failed ? `${failed}/${r.measurements.length}` : "0"} |`,
+    short: `| ${modeLabel(r.name)} | ${poolLabel} | ${median} | ${ratio} | ${rss} | ${failed}/${r.measurements.length} |`,
     full: `| ${mode} | ${median} | ${formatSeconds(wall.mean)} ± ${formatSeconds(wall.stddev ?? 0)} | ${vs} | ${formatSeconds(r.summary.time_cpu.median)} | ${rss} | ${failures} |`,
   };
 });
@@ -198,9 +184,9 @@ const md = [
   "| --- | --- | --- | --- | --: | --: | --: | --: | --: | --: |",
   ...rows.map((r) => r.full),
   "",
-  "**CPU time**: Vitest's and all its workers', the total work. **peak RSS**: the largest single process (with",
-  "`vmThreads`, Vitest's own, which holds every worker thread; in browser mode, one Chrome or Node process",
-  "of the many the run uses). Both medians.",
+  "CPU time adds up work across Vitest and its workers. Peak RSS measures the largest process.",
+  "That includes all worker threads on vmThreads, but only one process for Chrome or forks.",
+  "Both columns show medians. Timings include runs that exited with test failures.",
 ];
 const report = join(out.reports, "bench.md");
 writeFileSync(report, `${md.join("\n")}\n`);
@@ -209,24 +195,14 @@ writeFileSync(report, `${md.join("\n")}\n`);
 if (complete) {
   writeCharts();
   const readme = join(root, "README.md");
-  const [baseUi, ...restOfSetup] = setup;
   const summary = [
     "| DOM | Pool | Wall time | vs jsdom | Peak RSS | Failed runs |",
     "| --- | --- | --: | --: | --: | --: |",
     ...rows.toSorted((a, b) => b.seconds - a.seconds).map((r) => r.short),
     "",
-    "Slowest to fastest. Wall time and peak RSS are medians of the timed runs. \"full\" is @ctrl/dom with its",
-    "own Testing Library; every other row uses the stock one.",
+    `Median of ${runCount} warm runs per mode on ${dates}, including failed runs. Peak RSS covers the largest process.`,
     "",
-    "Peak RSS is the largest single process. With `vmThreads` that covers the whole run, because Vitest",
-    "holds every worker in one process. In browser mode Chrome spreads a run across many processes.",
-    "",
-    `\`pnpm bench\` on ${dates}. ${runCount} timed runs per mode with a warm module cache.`,
-    "",
-    baseUi.replace(/, the `[^`]+` project$/, ""),
-    ...restOfSetup,
-    "",
-    "See [the full benchmark report](results/bench.md) and [raw measurements](results/bench.json).",
+    "[Setup and CPU times](results/bench.md) · [Raw measurements](results/bench.json) · [Compatibility](results/check.md)",
   ].join("\n");
   writeFileSync(
     readme,

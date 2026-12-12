@@ -5,19 +5,13 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism, cpus, totalmem } from "node:os";
 import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 
-export const root = fileURLToPath(new URL("../", import.meta.url));
+export const root = join(import.meta.dirname, "..");
 export const checkout = join(root, "checkout");
 export const manifest: { repository: string; commit: string; pinnedAt: string; project: string } = JSON.parse(
   readFileSync(join(root, "manifest.json"), "utf8"),
 );
 
-/**
- * What each mode runs. `dom` and `pool` are what the mode's config in configs/ sets; the table is
- * for reports and the probe. Every mode runs Base UI's own `packages/react` config with only those
- * two things changed.
- */
 export const MODES = {
   jsdom: { dom: "jsdom", testingLibrary: "stock", pool: "forks" },
   "jsdom-latest": { dom: "jsdom 31", testingLibrary: "stock", pool: "forks" },
@@ -33,6 +27,11 @@ export const MODES = {
 } as const;
 
 export type Mode = keyof typeof MODES;
+export function modeLabel(mode: Mode): string {
+  const { dom, testingLibrary } = MODES[mode];
+  return testingLibrary === "@ctrl/dom" ? `${dom} full` : dom;
+}
+
 export const ALL_MODES = Object.keys(MODES) as Mode[];
 
 /** `--modes a,b` → the modes, in table order; unknown names throw. */

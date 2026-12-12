@@ -19,7 +19,7 @@
     "chart": "node scripts/chart.ts"
   },
   "devDependencies": {
-    "@ctrl/dom": "0.4.8",
+    "@ctrl/dom": "0.5.2",
     "happy-dom": "21.0.4",
     "jsdom-latest": "npm:jsdom@31.0.1",
     "vitest-pool-fastforks": "0.1.5"

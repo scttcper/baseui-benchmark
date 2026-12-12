@@ -1,33 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img">
-  <title>Base UI's test suite: Vitest + jsdom 50.7 s to @ctrl/dom full + vmThreads 10.5 s</title>
-  <text x="226" y="30" font-size="18" font-weight="600" fill="#1f2328">Base UI's test suite, vitest run</text>
-  <text x="226" y="52" font-size="13" fill="#59636e">wall time, lower is better</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="550" viewBox="0 0 760 550" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img">
+  <title>Base UI test suite · @ctrl/dom full + vmThreads finished in 9.99 s</title>
+  <text x="226" y="30" font-size="18" font-weight="600" fill="#1f2328">Base UI test suite</text>
+  <text x="226" y="52" font-size="13" fill="#59636e">Median wall time · speedup vs jsdom on forks</text>
   <text x="212" y="94" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Vitest + jsdom</text>
-  <rect x="226" y="76" width="420.0" height="26" rx="4" fill="#afb8c1"/>
-  <text x="656.0" y="94" font-size="14" fill="#1f2328"><tspan font-weight="600">50.7 s</tspan></text>
+  <rect x="226" y="76" width="406.0" height="26" rx="4" fill="#afb8c1"/>
+  <text x="642.0" y="94" font-size="14" fill="#1f2328"><tspan font-weight="600">55.40 s</tspan></text>
   <text x="212" y="134" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Vitest + Chrome</text>
-  <rect x="226" y="116" width="350.7" height="26" rx="4" fill="#9cb1b0"/>
-  <text x="586.7" y="134" font-size="14" fill="#1f2328"><tspan font-weight="600">42.4 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.2×</tspan></text>
-  <text x="212" y="174" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">jsdom + fastforks</text>
-  <rect x="226" y="156" width="307.2" height="26" rx="4" fill="#8aaa9f"/>
-  <text x="543.2" y="174" font-size="14" fill="#1f2328"><tspan font-weight="600">37.1 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.4×</tspan></text>
+  <rect x="226" y="116" width="385.6" height="26" rx="4" fill="#a0b2b3"/>
+  <text x="621.6" y="134" font-size="14" fill="#1f2328"><tspan font-weight="600">52.61 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.05×</tspan></text>
+  <text x="212" y="174" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Vitest + jsdom 31</text>
+  <rect x="226" y="156" width="369.0" height="26" rx="4" fill="#91ada5"/>
+  <text x="605.0" y="174" font-size="14" fill="#1f2328"><tspan font-weight="600">50.35 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.10×</tspan></text>
   <text x="212" y="214" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Vitest + happy-dom</text>
-  <rect x="226" y="196" width="302.0" height="26" rx="4" fill="#77a38d"/>
-  <text x="538.0" y="214" font-size="14" fill="#1f2328"><tspan font-weight="600">36.5 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.4×</tspan></text>
-  <text x="212" y="254" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom</text>
-  <rect x="226" y="236" width="251.4" height="26" rx="4" fill="#659c7c"/>
-  <text x="487.4" y="254" font-size="14" fill="#1f2328"><tspan font-weight="600">30.4 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.7×</tspan></text>
+  <rect x="226" y="196" width="341.8" height="26" rx="4" fill="#82a798"/>
+  <text x="577.8" y="214" font-size="14" fill="#1f2328"><tspan font-weight="600">46.64 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.19×</tspan></text>
+  <text x="212" y="254" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">jsdom + fastforks</text>
+  <rect x="226" y="236" width="245.9" height="26" rx="4" fill="#73a18a"/>
+  <text x="481.9" y="254" font-size="14" fill="#1f2328"><tspan font-weight="600">33.55 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">1.65×</tspan></text>
   <text x="212" y="294" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">jsdom + vmThreads</text>
-  <rect x="226" y="276" width="207.9" height="26" rx="4" fill="#52946b"/>
-  <text x="443.9" y="294" font-size="14" fill="#1f2328"><tspan font-weight="600">25.1 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.0×</tspan></text>
-  <text x="212" y="334" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom full</text>
-  <rect x="226" y="316" width="199.2" height="26" rx="4" fill="#3f8d5a"/>
-  <text x="435.2" y="334" font-size="14" fill="#1f2328"><tspan font-weight="600">24.1 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.1×</tspan></text>
-  <text x="212" y="374" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom full + fastforks</text>
-  <rect x="226" y="356" width="126.4" height="26" rx="4" fill="#2d8648"/>
-  <text x="362.4" y="374" font-size="14" fill="#1f2328"><tspan font-weight="600">15.3 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">3.3×</tspan></text>
-  <text x="212" y="414" text-anchor="end" font-size="14" font-weight="700" fill="#1f2328">@ctrl/dom full + vmThreads</text>
-  <rect x="226" y="396" width="87.2" height="26" rx="4" fill="#1a7f37"/>
-  <text x="323.2" y="414" font-size="14" fill="#1f2328"><tspan font-weight="700">10.5 s</tspan><tspan dx="8" fill="#1a7f37" font-weight="700">4.8×</tspan></text>
-  <text x="226" y="458" font-size="12" fill="#59636e">full: with @ctrl/dom's Testing Library · median of 3 runs · Apple M4 Max · 13 workers</text>
+  <rect x="226" y="276" width="178.4" height="26" rx="4" fill="#659c7c"/>
+  <text x="414.4" y="294" font-size="14" fill="#1f2328"><tspan font-weight="600">24.34 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.28×</tspan></text>
+  <text x="212" y="334" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom</text>
+  <rect x="226" y="316" width="175.8" height="26" rx="4" fill="#56966e"/>
+  <text x="411.8" y="334" font-size="14" fill="#1f2328"><tspan font-weight="600">23.99 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.31×</tspan></text>
+  <text x="212" y="374" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom full</text>
+  <rect x="226" y="356" width="147.2" height="26" rx="4" fill="#479060"/>
+  <text x="383.2" y="374" font-size="14" fill="#1f2328"><tspan font-weight="600">20.08 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">2.76×</tspan></text>
+  <text x="212" y="414" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom + fastforks</text>
+  <rect x="226" y="396" width="124.6" height="26" rx="4" fill="#388a53"/>
+  <text x="360.6" y="414" font-size="14" fill="#1f2328"><tspan font-weight="600">17.00 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">3.26×</tspan></text>
+  <text x="212" y="454" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">@ctrl/dom full + fastforks</text>
+  <rect x="226" y="436" width="105.7" height="26" rx="4" fill="#298545"/>
+  <text x="341.7" y="454" font-size="14" fill="#1f2328"><tspan font-weight="600">14.43 s</tspan><tspan dx="8" fill="#59636e" font-weight="400">3.84×</tspan></text>
+  <text x="212" y="494" text-anchor="end" font-size="14" font-weight="700" fill="#1f2328">@ctrl/dom full + vmThreads</text>
+  <rect x="226" y="476" width="73.2" height="26" rx="4" fill="#1a7f37"/>
+  <text x="309.2" y="494" font-size="14" fill="#1f2328"><tspan font-weight="700">9.99 s</tspan><tspan dx="8" fill="#1a7f37" font-weight="700">5.55×</tspan></text>
+  <text x="226" y="538" font-size="12" fill="#59636e">Full uses @ctrl/dom’s Testing Library · median of 3 runs · Apple M4 Max · 13 workers</text>
 </svg>

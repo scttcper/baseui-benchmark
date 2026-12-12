@@ -1,25 +1,25 @@
 # Base UI: does every mode run the same tests?
 
-`pnpm check`, 2026-12-02
+`pnpm check`, 2026-12-12
 
 - Base UI: [mui/base-ui@1fa660f](https://github.com/mui/base-ui/tree/1fa660f54c03fe2e6cbd16e1dcc7946daabc19d4) (2026-12-02), the `@base-ui/react` project
-- vitest 5.1.2, jsdom 27.4.0, @ctrl/dom 0.4.8, vitest-pool-fastforks 0.1.5, React 19.3.1
-- Node v26.14.0, Apple M4 Max, 14 cores, 36 GiB, darwin arm64
+- vitest 5.1.2, jsdom 27.4.0, @ctrl/dom 0.5.2, vitest-pool-fastforks 0.1.5, React 19.3.1
+- Node v26.15.0, Apple M4 Max, 14 cores, 36 GiB, darwin arm64
 - `--maxWorkers 13`
 
 | mode | DOM | Testing Library | pool | files | passed | failed | skipped | processes | wall time | peak RSS |
 | --- | --- | --- | --- | --: | --: | --: | --: | --: | --: | --: |
-| jsdom | jsdom | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 51.96 s | 481 MiB |
-| jsdom-latest | jsdom 31 | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 45.65 s | 521 MiB |
-| happy-dom | happy-dom | stock | forks | 365 | 9,801 | 108 | 1,721 | 365 | 40.18 s | 474 MiB |
-| chrome | Chrome | stock | browser mode | 365 | 11,248 | 1 | 411 | 13 | 41.78 s | 703 MiB |
-| ctrl-dom | @ctrl/dom | stock | forks | 365 | 9,928 | 1 | 1,701 | 365 | 27.73 s | 318 MiB |
-| ctrl-dom-full | @ctrl/dom | @ctrl/dom | forks | 365 | 9,927 | 2 | 1,701 | 365 | 20.23 s | 315 MiB |
-| jsdom-fastforks | jsdom | stock | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 31.23 s | 551 MiB |
-| ctrl-dom-fastforks | @ctrl/dom | stock | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 15.64 s | 471 MiB |
-| ctrl-dom-full-fastforks | @ctrl/dom | @ctrl/dom | fastforks | 365 | 9,928 | 1 | 1,701 | 13 | 14.67 s | 457 MiB |
-| jsdom-vmthreads | jsdom | stock | vmThreads | 365 | 9,929 | 0 | 1,701 | 1 | 24.14 s | 7781 MiB |
-| ctrl-dom-full-vmthreads | @ctrl/dom | @ctrl/dom | vmThreads | 365 | 9,928 | 1 | 1,701 | 1 | 12.53 s | 6279 MiB |
+| jsdom | jsdom | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 62.49 s | 371 MiB |
+| jsdom-latest | jsdom 31 | stock | forks | 365 | 9,929 | 0 | 1,701 | 365 | 48.41 s | 462 MiB |
+| happy-dom | happy-dom | stock | forks | 365 | 9,802 | 107 | 1,721 | 365 | 42.06 s | 338 MiB |
+| chrome | Chrome | stock | browser mode | 365 | 11,249 | 0 | 411 | 13 | 46.24 s | 785 MiB |
+| ctrl-dom | @ctrl/dom | stock | forks | 365 | 9,927 | 2 | 1,701 | 365 | 26.59 s | 570 MiB |
+| ctrl-dom-full | @ctrl/dom | @ctrl/dom | forks | 365 | 9,928 | 1 | 1,701 | 365 | 43.36 s | 634 MiB |
+| jsdom-fastforks | jsdom | stock | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 34.12 s | 559 MiB |
+| ctrl-dom-fastforks | @ctrl/dom | stock | fastforks | 365 | 9,927 | 2 | 1,701 | 13 | 17.64 s | 590 MiB |
+| ctrl-dom-full-fastforks | @ctrl/dom | @ctrl/dom | fastforks | 365 | 9,929 | 0 | 1,701 | 13 | 14.46 s | 647 MiB |
+| jsdom-vmthreads | jsdom | stock | vmThreads | 365 | 9,929 | 0 | 1,701 | 1 | 24.84 s | 7902 MiB |
+| ctrl-dom-full-vmthreads | @ctrl/dom | @ctrl/dom | vmThreads | 365 | 9,929 | 0 | 1,701 | 1 | 12.00 s | 5550 MiB |
 
 **processes**: the distinct worker pids the probe saw. `forks` starts one process per test file;
 fastforks reuses a few; `vmThreads` runs every file on worker threads inside Vitest's own process.
@@ -30,17 +30,16 @@ holds all the workers, so it is the whole run's memory, not one worker's.
 
 ### Differences
 
-- **chrome**: fails (passes on jsdom): packages/react/src/context-menu/root/ContextMenuRoot.test.tsx › &lt;ContextMenu.Root /&gt; interactions closes nested submenus when releasing the context menu pointer over an item — Error: vitest-fail-on-console &gt; Expected test not to call [1mconsole.error()[22m.
 - **chrome**: 30 tests jsdom did not run, e.g. packages/react/src/number-field/scrub-area/NumberFieldScrubArea.test.tsx › &lt;NumberField.ScrubArea /&gt; should increment or decrement the value when scrubbing with the pointer
 - **chrome**: 2056 tests are skipped in only one of jsdom and chrome, e.g. packages/react/src/index.test.tsx › @base-ui/react should resolve internals and auxiliary exports
 - **ctrl-dom**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
-- **ctrl-dom-full**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using contained triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
+- **ctrl-dom**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using multiple detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
 - **ctrl-dom-full**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
-- **ctrl-dom-full-fastforks**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
-- **ctrl-dom-full-vmthreads**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
+- **ctrl-dom-fastforks**: fails (passes on jsdom): packages/react/src/menu/filter-root/MenuFilterRoot.scoping.test.tsx › &lt;Menu.FilterProvider&gt;&lt;Menu.Root/&gt;&lt;/Menu.FilterProvider&gt; does not extend to a plain submenu inside the filterable menu — Error: vitest-fail-on-console &gt; Expected test not to call console.error().
+- **ctrl-dom-fastforks**: fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
 
 <details>
-<summary><b>happy-dom</b>: 108 failing tests, 1 other difference</summary>
+<summary><b>happy-dom</b>: 107 failing tests, 1 other difference</summary>
 
 - fails (passes on jsdom): packages/react/src/checkbox-group/CheckboxGroup.test.tsx › &lt;CheckboxGroup /&gt; Form values omits selected checkboxes associated with another form — AssertionError: expected { fruits: [ 'apple', 'banana' ] } to deeply equal { fruits: [ 'apple' ] }
 - fails (passes on jsdom): packages/react/src/checkbox-group/CheckboxGroup.test.tsx › &lt;CheckboxGroup /&gt; Form values omits checkboxes disabled by a fieldset — AssertionError: expected [ 'apple', 'banana' ] to deeply equal [ 'apple' ]
@@ -111,19 +110,16 @@ holds all the workers, so it is the whole run's memory, not one worker's.
 - fails (passes on jsdom): packages/react/src/menu/root/MenuRoot.test.tsx › &lt;Menu.Root /&gt; prop: highlightItemOnHover highlights an item on mouse move by default — AssertionError: expected element to have focus
 - fails (passes on jsdom): packages/react/src/menu/root/MenuRoot.test.tsx › &lt;Menu.Root /&gt; prop: onItemHighlighted passes native mouse and pointer events for pointer highlights — AssertionError: expected last "vi.fn()" call to have been called with [ …(2) ]
 - fails (passes on jsdom): packages/react/src/menu/root/MenuRoot.test.tsx › &lt;Menu.Root /&gt; prop: onItemHighlighted reporting after the callback or the list changes reports clearing a highlight made before onItemHighlighted was added — Error: expect(element).toHaveAttribute("data-highlighted") // element.hasAttribute("data-highlighted")
+- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub does not scrub on wheel while pinch-zooming (ctrlKey) — AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub uses largeStep when shift is held and the browser swaps the wheel axis — AssertionError: expected true to be false // Object.is equality
+- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub uses largeStep when shift is held during wheel — AssertionError: expected 1 to be 10 // Object.is equality
+- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; Form updates both input form owners when `form` changes or is removed — AssertionError: expected &lt;form data-testid="parent-form"&gt;…(2)&lt;/form&gt; to be &lt;form id="first-form" …(1)&gt;&lt;/form&gt; // Object.is equality
 - fails (passes on jsdom): packages/react/src/navigation-menu/root/NavigationMenuRoot.test.tsx › &lt;NavigationMenu.Root /&gt; interactions blocks pointer events on the list while traversing from a top-level trigger to the popup — AssertionError: expected '' to be 'none' // Object.is equality
 - fails (passes on jsdom): packages/react/src/navigation-menu/root/NavigationMenuRoot.test.tsx › &lt;NavigationMenu.Root /&gt; interactions reapplies top-level safePolygon pointer events after returning from the popup and switching triggers — AssertionError: expected '' to be 'none' // Object.is equality
 - fails (passes on jsdom): packages/react/src/navigation-menu/root/NavigationMenuRoot.test.tsx › &lt;NavigationMenu.Root /&gt; interactions keeps top-level safePolygon pointer events active when switching directly to a different trigger — AssertionError: expected '' to be 'none' // Object.is equality
 - fails (passes on jsdom): packages/react/src/otp-field/root/OTPFieldRoot.test.tsx › &lt;OTPField.Root /&gt; Field validates the latest value only after focus leaves the OTP field in onBlur mode — AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
 - fails (passes on jsdom): packages/react/src/otp-field/root/OTPFieldRoot.test.tsx › &lt;OTPField.Root /&gt; Form prop: form does not submit an ancestor form when the explicit form id is not a form — AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
-- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub does not scrub on wheel while pinch-zooming (ctrlKey) — AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
-- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub uses largeStep when shift is held and the browser swaps the wheel axis — AssertionError: expected true to be false // Object.is equality
-- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; prop: allowWheelScrub uses largeStep when shift is held during wheel — AssertionError: expected 1 to be 10 // Object.is equality
-- fails (passes on jsdom): packages/react/src/number-field/root/NumberFieldRoot.test.tsx › &lt;NumberField /&gt; Form updates both input form owners when `form` changes or is removed — AssertionError: expected &lt;form data-testid="parent-form"&gt;…(2)&lt;/form&gt; to be &lt;form id="first-form" …(1)&gt;&lt;/form&gt; // Object.is equality
 - fails (passes on jsdom): packages/react/src/password-field/root/PasswordFieldRoot.test.tsx › &lt;PasswordField.Root /&gt; form integration restores the visibility when an onReset handler cancels it, which only affects the native reset — Error: expect(element).toHaveValue(hunter2)
-- fails (passes on jsdom): packages/react/src/popover/root/PopoverRoot.test.tsx › &lt;Popover.Root /&gt; when using multiple detached triggers focus management with focusable elements between the trigger and the popup closes and moves focus before the trigger when tabbing backward from the focused trigger — AssertionError: expected element to have focus
-- fails (passes on jsdom): packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.test.tsx › &lt;ScrollArea.Scrollbar /&gt; data-hovering attribute adds [data-hovering] when the synthetic pointer target differs from the native path — Error: expect(element).toHaveAttribute("data-hovering", "") // element.getAttribute("data-hovering") === ""
-- fails (passes on jsdom): packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.test.tsx › &lt;ScrollArea.Scrollbar /&gt; wheel does not intercept browser zoom gestures — AssertionError: expected false to be true // Object.is equality
 - fails (passes on jsdom): packages/react/src/select/filter-root/SelectFilterRoot.test.tsx › &lt;Select.FilterProvider&gt;&lt;Select.Root/&gt;&lt;/Select.FilterProvider&gt; filterable popup conformance names the input "search" and leaves it out of a surrounding form — AssertionError: expected &lt;form&gt;&lt;div …(2)&gt;&lt;/div&gt;
 - fails (passes on jsdom): packages/react/src/select/filter-root/SelectFilterRoot.test.tsx › &lt;Select.FilterProvider&gt;&lt;Select.Root/&gt;&lt;/Select.FilterProvider&gt; filterable popup conformance keeps the automatic highlight when typing moves it out from under the pointer — Error: expect(element).toHaveAttribute("aria-activedescendant", "base-ui-_r_3o_") // element.getAttribute("aria-activedescendant") === "base-ui-_r_3o_"
 - fails (passes on jsdom): packages/react/src/select/filter-root/SelectFilterRoot.test.tsx › &lt;Select.FilterProvider&gt;&lt;Select.Root/&gt;&lt;/Select.FilterProvider&gt; prop: autoHighlight reports the highlighted value and index with the reason for each change — Error: expect(element).toHaveAttribute("data-highlighted") // element.hasAttribute("data-highlighted")
@@ -139,8 +135,10 @@ holds all the workers, so it is the whole run's memory, not one worker's.
 - fails (passes on jsdom): packages/react/src/select/root/SelectRoot.test.tsx › &lt;Select.Root /&gt; conformance Popup list conformance dismissal closes on an outside press without committing — AssertionError: expected -1 to be 1 // Object.is equality
 - fails (passes on jsdom): packages/react/src/select/root/SelectRoot.test.tsx › &lt;Select.Root /&gt; prop: onItemHighlighted reports the highlighted value and index with the reason for each change — Error: expect(element).toHaveAttribute("data-highlighted") // element.hasAttribute("data-highlighted")
 - fails (passes on jsdom): packages/react/src/select/root/SelectRoot.test.tsx › &lt;Select.Root /&gt; prop: highlightItemOnHover highlights an item on mouse move by default — Error: expect(element).toHaveAttribute("data-highlighted") // element.hasAttribute("data-highlighted")
-- fails (passes on jsdom): packages/react/src/toast/viewport/ToastViewport.test.tsx › &lt;Toast.Viewport /&gt; rebinds owner-document listeners once across empty store cycles — Error: Expected iframe window and document.
+- fails (passes on jsdom): packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.test.tsx › &lt;ScrollArea.Scrollbar /&gt; data-hovering attribute adds [data-hovering] when the synthetic pointer target differs from the native path — Error: expect(element).toHaveAttribute("data-hovering", "") // element.getAttribute("data-hovering") === ""
+- fails (passes on jsdom): packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.test.tsx › &lt;ScrollArea.Scrollbar /&gt; wheel does not intercept browser zoom gestures — AssertionError: expected false to be true // Object.is equality
 - fails (passes on jsdom): packages/react/src/tabs/list/TabsList.test.tsx › &lt;Tabs.List /&gt; roving focus after tab removal moves the tab stop off a hidden successor when the highlighted tab is removed — AssertionError: expected [ -1, +0, -1 ] to deeply equal [ +0, -1, -1 ]
+- fails (passes on jsdom): packages/react/src/toast/viewport/ToastViewport.test.tsx › &lt;Toast.Viewport /&gt; rebinds owner-document listeners once across empty store cycles — Error: Expected iframe window and document.
 - fails (passes on jsdom): packages/react/src/tooltip/root/TooltipRoot.test.tsx › nested tooltips falls back to the event target when the composed path is empty — AssertionError: expected &lt;div data-open …(7)&gt;&lt;/div&gt; to be null // Object.is equality
 - fails (passes on jsdom): packages/react/src/internals/composite/root/CompositeRoot.test.tsx › Composite list keeps native input behavior when the native target differs from the synthetic target — AssertionError: expected 2 to be +0 // Object.is equality
 - fails (passes on jsdom): packages/react/src/utils/popups/focus/FloatingFocusManager.test.tsx › FloatingFocusManager JSDOM-only coverage iframe focus navigation tabs from the popover to the next element in the iframe — TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Open"
